@@ -141,6 +141,11 @@ form#af [hidden]{display:none!important}
 .ref .more{background:var(--white);border-left:5px solid var(--steel);padding:1.6rem}
 .names{list-style:none;padding:0;margin:1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap}
 .names li{font:700 1.4rem "Barlow Condensed",Arial,sans-serif;color:var(--navy);border:2px solid var(--steel);padding:.2rem .9rem;border-radius:3px;background:#fff}
+table.scope td:not(:first-child),table.scope th:not(:first-child){text-align:center}
+table.scope td:first-child{font-weight:500}
+.hint-h{font:700 1.3rem "Barlow Condensed",Arial,sans-serif;color:var(--navy);margin:1.8rem 0 .5rem}
+.hints{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.95rem}
+.hints li{margin-bottom:.4rem}
 </style>
 </head>
 <body>
@@ -329,36 +334,50 @@ form#af [hidden]{display:none!important}
 <section id="pakete" class="alt">
   <div class="wrap">
     <h2>Preise für Ihre Baustelle.</h2>
-    <p class="lead">Starlink Business „Local Priority“ – eingerichtet und betreut von VE-LOG. Wählen Sie das Datenvolumen passend zur Anzahl Ihrer Nutzer.</p>
+    <p class="lead">Starlink Business (bisher „Local Priority“) – eingerichtet und betreut von VE-LOG. Wählen Sie das Datenvolumen passend zur Anzahl Ihrer Nutzer.</p>
     <h3 style="margin-top:2rem">Monatlich: Internet-Tarife</h3>
     <div class="pk">
-      <div class="card"><h3>Local Priority 50 GB</h3><div class="price">44,40 €<small> / Monat</small></div>
+      <div class="card"><h3>Business 50 GB</h3><div class="price">43,20 €<small> / Monat</small></div>
         <p>Backup-Anbindung und kleine Büros.</p>
         <ul><li>Priorisiertes Netz</li><li>Einrichtung und Betreuung durch VE-LOG</li></ul></div>
-      <div class="card"><h3>Local Priority 500 GB</h3><div class="price">126,00 €<small> / Monat</small></div>
+      <div class="card"><h3>Business 500 GB</h3><div class="price">121,20 €<small> / Monat</small></div>
         <p>Für etwa 2 bis 4 Nutzer.</p>
         <ul><li>Priorisiertes Netz</li><li>Einrichtung und Betreuung durch VE-LOG</li></ul></div>
-      <div class="card hl"><h3>Local Priority 1 TB</h3><div class="price">228,00 €<small> / Monat</small></div>
+      <div class="card hl"><h3>Business 1 TB</h3><div class="price">218,40 €<small> / Monat</small></div>
         <p>Für etwa 5 bis 10 Nutzer.</p>
         <ul><li>Priorisiertes Netz</li><li>Einrichtung und Betreuung durch VE-LOG</li></ul></div>
-      <div class="card"><h3>Local Priority 2 TB</h3><div class="price">432,00 €<small> / Monat</small></div>
+      <div class="card"><h3>Business 2 TB</h3><div class="price">412,80 €<small> / Monat</small></div>
         <p>Für etwa 10 bis 20 Nutzer.</p>
         <ul><li>Priorisiertes Netz</li><li>Einrichtung und Betreuung durch VE-LOG</li></ul></div>
     </div>
-    <p class="note">Starlink-Hardware (Kit): einmalig 418,80 €. Alle Preise zzgl. gesetzlicher MwSt. Das Datenvolumen lässt sich bei Bedarf erweitern – sprechen Sie uns an.</p>
     <h3 style="margin-top:2.5rem">Einmalig: Installation und Material</h3>
-    <p>Die Kosten hängen von Größe der Baustelle und Entfernung ab. Diese Richtpreise enthalten Arbeitszeit und Material, aber noch nicht die Anfahrt und das Starlink-Kit.</p>
-    <div class="pk">
-      <div class="card"><h3>Basis</h3><div class="price">ab ca. 950 €<small> einmalig</small></div>
-        <p>1 Container mit Starlink, Router und WLAN.</p>
-        <ul><li>Arbeitszeit ca. 4 Std. (340 €)</li><li>Material ca. 590 €: Halterung, Router/Firewall, WLAN-Access-Point, Kabel, Netzteile</li><li>Einrichtung, Test, Übergabe</li></ul></div>
-      <div class="card hl"><h3>Standard</h3><div class="price">ab ca. 1.560 €<small> einmalig</small></div>
-        <p>2 bis 3 Container: LAN im Hauptcontainer, WLAN in den übrigen (LAN dort gegen Aufpreis).</p>
-        <ul><li>Arbeitszeit ca. 6 Std. (510 €)</li><li>Material ca. 1.050 €: Halterung, Router/Firewall, PoE-Switch, 3 Access Points, LAN-Kabel und Netzwerkdosen im Hauptcontainer</li><li>Einrichtung, Test, Dokumentation</li></ul></div>
-      <div class="card"><h3>Groß</h3><div class="price">ab ca. 2.500 €<small> einmalig</small></div>
-        <p>4 bis 6 Container: LAN im Hauptcontainer, WLAN in allen weiteren (LAN dort gegen Aufpreis).</p>
-        <ul><li>Arbeitszeit ca. 10 Std. (850 €)</li><li>Material ca. 1.650 €: Router/Firewall, größerer Switch, bis zu 5 Access Points, Kabel und Zubehör</li><li>Einrichtung, Test, Dokumentation</li></ul></div>
+    <p>Wir liefern eine betriebsbereite Netzwerklösung für Ihre Baustelle. Der Umfang richtet sich nach der Anzahl Ihrer Container.</p>
+    <div class="tw">
+      <table class="scope">
+        <thead><tr><th>Leistungsumfang</th><th>1 Container</th><th>2–3 Container</th><th>4–6 Container</th></tr></thead>
+        <tbody>
+          <tr><td>Starlink-Halterung</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Router/Firewall</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>WLAN-Access-Points</td><td>1</td><td>bis 3</td><td>bis 5</td></tr>
+          <tr><td>PoE-Switch</td><td>–</td><td>✓</td><td>✓ (größer)</td></tr>
+          <tr><td>LAN-Anschlüsse im Hauptcontainer</td><td>–</td><td>✓</td><td>✓</td></tr>
+          <tr><td>WLAN in allen Containern</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>LAN-Kabelverbindung zu weiteren Containern</td><td>Optional</td><td>Optional</td><td>Optional</td></tr>
+          <tr><td>Kabel, Netzteile und Zubehör</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Einrichtung, Test und Übergabe</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Dokumentation</td><td>–</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Arbeitszeit vor Ort</td><td>ca. 4 Std.</td><td>ca. 6 Std.</td><td>ca. 10 Std.</td></tr>
+        </tbody>
+      </table>
     </div>
+
+    <h4 class="hint-h">Hinweise</h4>
+    <ul class="hints">
+      <li>Die LAN-Kabelverbindung zwischen den Containern ist optional und wird je nach Kabellänge und Baustellenlayout separat kalkuliert.</li>
+      <li>Für eine LAN-Vernetzung werden zusätzliche Netzwerk-Switches benötigt. Die Anzahl richtet sich nach der Anzahl der Container und dem gewünschten Netzwerkaufbau.</li>
+      <li>Die monatlichen Starlink-Gebühren sind nicht in den oben genannten Preisen enthalten und werden separat berechnet.</li>
+      <li>Alle Preise sind Richtpreise und können je nach Baustellengröße, Containeranordnung und individuellen Anforderungen abweichen.</li>
+    </ul>
 
     <h3 style="margin-top:2.5rem">Anfahrt, Rückbau und Beispiel</h3>
     <div class="tw">
@@ -368,13 +387,13 @@ form#af [hidden]{display:none!important}
           <tr><td>Anfahrt (Hin- und Rückfahrt)</td><td>0,90 € pro gefahrenem km</td></tr>
           <tr><td>Fahrzeit des Technikers</td><td>45 € pro Stunde</td></tr>
           <tr><td>Technikerstunde vor Ort</td><td>85 € pro Stunde</td></tr>
-          <tr><td>Starlink-Kit (Hardware)</td><td>418,80 € einmalig</td></tr>
+          <tr><td>Starlink-Kit (Hardware)</td><td>351,94 € einmalig zzgl. 19,33 € Versand</td></tr>
           <tr><td>Optional: LAN in einem weiteren Container (Switch, Kabel, Montage)</td><td>ca. 290 € je Container bis ca. 30 m Kabelweg, jede weiteren 10 m ca. 25 €</td></tr>
           <tr><td>Rückbau Basis / Standard / Groß</td><td>ca. 200 € / 300 € / 500 € zzgl. Anfahrt</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note"><b>Beispiel:</b> Standard-Installation, Baustelle 150 km entfernt. Installation 1.560 € + Anfahrt 450 € (300 km und 4 Std. Fahrzeit) + Starlink-Kit 418,80 € = ca. 2.430 € einmalig, danach der monatliche Tarif. Alle Preise netto, unverbindlich und abhängig von Standort und Aufwand. Verbindlich ist Ihr Angebot nach der Standortprüfung.</p>
+    <p class="note"><b>Beispiel:</b> Standard-Installation, Baustelle 150 km entfernt. Installation 1.560 € + Anfahrt 450 € (300 km und 4 Std. Fahrzeit) + Starlink-Kit 351,94 € + Versand 19,33 € = ca. 2.380 € einmalig, danach der monatliche Tarif. Alle Preise netto, unverbindlich und abhängig von Standort und Aufwand. Verbindlich ist Ihr Angebot nach der Standortprüfung.</p>
 
     <h3 style="margin-top:2.5rem">Weitere Leistungen</h3>
     <div class="tw">
