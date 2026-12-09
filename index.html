@@ -132,7 +132,11 @@ form#af .chk{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
 form#af .chk input{width:auto;margin-top:.35rem}
 .checks2{display:grid;grid-template-columns:1fr 1fr;gap:.4rem .9rem}
 @media(max-width:600px){.checks2{grid-template-columns:1fr}}
-form#af [hidden]{display:none!important}
+form#af [hidden],#af-success[hidden]{display:none!important}
+#af-success{padding:2.2rem 1.5rem 2rem;text-align:center}
+#af-success .success-mark{width:76px;height:76px;margin:0 auto 1rem;border-radius:50%;display:grid;place-items:center;background:#e8f7ed;color:#16803c;border:3px solid #25a653;font-size:3rem;font-weight:700;line-height:1}
+#af-success h3{margin:.2rem 0 .6rem;color:#176b35;font-size:1.8rem}
+#af-success p{max-width:38rem;margin:.5rem auto 1.3rem;color:var(--ink)}
 .small{font-size:.9rem;color:var(--muted);margin:0}
 .actions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
 .actions .btn{cursor:pointer;font:inherit;font-weight:600}
@@ -481,7 +485,7 @@ table.scope td:first-child{font-weight:500}
 
 <dialog id="anfrage" aria-labelledby="af-title">
   <div class="dlg-head">
-    <div><h2 id="af-title">Anfrage senden</h2><p>Die wichtigsten Angaben für Ihr Angebot. Pflichtfelder sind mit * markiert.</p></div>
+    <div><h2 id="af-title">Anfrage senden</h2><p id="af-subtitle">Die wichtigsten Angaben für Ihr Angebot. Pflichtfelder sind mit * markiert.</p></div>
     <button class="x" type="button" id="af-close" aria-label="Schließen">×</button>
   </div>
   <form id="af" novalidate>
@@ -555,6 +559,12 @@ table.scope td:first-child{font-weight:500}
     </div>
     <p class="small">Ihre Anfrage wird direkt übermittelt. Ihr E-Mail-Programm muss dafür nicht geöffnet werden.</p>
   </form>
+  <section id="af-success" hidden role="status" aria-live="polite">
+    <div class="success-mark" aria-hidden="true">✓</div>
+    <h3>Anfrage erfolgreich gesendet!</h3>
+    <p>Vielen Dank für Ihre Anfrage. Ihre Angaben wurden an unser Team übermittelt. Wir melden uns schnellstmöglich bei Ihnen.</p>
+    <button class="btn" type="button" id="af-success-close">Schließen</button>
+  </section>
 </dialog>
 
 <script>
@@ -562,11 +572,22 @@ table.scope td:first-child{font-weight:500}
   // Nach Einrichtung des Formspree-Formulars hier die persönliche Endpoint-URL eintragen.
   var FORMSPREE_ENDPOINT='https://formspree.io/f/mvkrzgal';
   var dlg=document.getElementById('anfrage'), f=document.getElementById('af'), msg=document.getElementById('af-msg');
-  function open(e){ if(e) e.preventDefault(); if(dlg.showModal){dlg.showModal();} else {dlg.setAttribute('open','');} }
-  function close(){ if(dlg.close){dlg.close();} else {dlg.removeAttribute('open');} }
+  var success=document.getElementById('af-success'), title=document.getElementById('af-title'), subtitle=document.getElementById('af-subtitle');
+  var originalTitle='Anfrage senden', originalSubtitle='Die wichtigsten Angaben für Ihr Angebot. Pflichtfelder sind mit * markiert.';
+  function resetView(){
+    f.hidden=false;
+    success.hidden=true;
+    title.textContent=originalTitle;
+    subtitle.textContent=originalSubtitle;
+    msg.textContent='';
+  }
+  function open(e){ if(e) e.preventDefault(); resetView(); if(dlg.showModal){dlg.showModal();} else {dlg.setAttribute('open','');} }
+  function close(){ if(dlg.close){dlg.close();} else {dlg.removeAttribute('open'); resetView();} }
   document.querySelectorAll('[data-open-form]').forEach(function(a){a.addEventListener('click',open);});
   document.getElementById('af-close').addEventListener('click',close);
   document.getElementById('af-cancel').addEventListener('click',close);
+  document.getElementById('af-success-close').addEventListener('click',close);
+  dlg.addEventListener('close',resetView);
   dlg.addEventListener('click',function(e){ if(e.target===dlg) close(); });
   function toggleBlock(id,show){
     var b=document.getElementById(id); b.hidden=!show;
@@ -605,8 +626,11 @@ table.scope td:first-child{font-weight:500}
       })
     }).then(function(response){
       if(!response.ok) throw new Error('Übermittlung fehlgeschlagen');
-      msg.textContent='Vielen Dank! Ihre Anfrage wurde erfolgreich übermittelt.';
       f.reset();
+      f.hidden=true;
+      success.hidden=false;
+      title.textContent='Vielen Dank!';
+      subtitle.textContent='Ihre Anfrage wurde erfolgreich übermittelt.';
     }).catch(function(){
       msg.textContent='Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie an p.gunasegaram@ve-log.de.';
     }).finally(function(){
