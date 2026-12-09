@@ -230,10 +230,9 @@ table.scope td:first-child{font-weight:500}
 <section id="problem">
   <div class="wrap two">
     <div>
-      <h2>Eine Baustelle ist kein Büro. Sie braucht trotzdem Internet.</h2>
-      <p>Auf vielen Baustellen gibt es keinen festen Internetanschluss. Trotzdem brauchen Bauleiter, Poliere, Verwaltung und Vermessungsteams eine stabile Verbindung: für Kommunikation, Dokumentation, Projektmanagement, Zeiterfassung, Dateiübertragung und Videokonferenzen.</p>
-      <p>Ein klassischer Internetvertrag löst das meist nicht.</p>
-      <p>BAUCONNECT liefert Internet, Hardware, Installation und Betreuung aus einer Hand: als betriebsbereite und betreute Baustellen-Netzwerklösung.</p>
+      <h2>Eine Baustelle ist kein Büro.</h2>
+      <p>Viele Baustellen haben keinen festen Internetanschluss. Bauleiter, Poliere, Verwaltung und Vermessungsteams brauchen trotzdem eine stabile Verbindung für Kommunikation, Dokumentation, Projektmanagement, Zeiterfassung, Dateiübertragung und Videokonferenzen.</p>
+      <p>Ein klassischer Internetvertrag löst das meist nicht. BAUCONNECT organisiert Internet, Hardware, Installation und Betreuung zusammen – als betriebsbereite und betreute Baustellen-Netzwerklösung.</p>
     </div>
     <div>
       <h3>Typische Situationen auf der Baustelle</h3>
@@ -388,6 +387,7 @@ table.scope td:first-child{font-weight:500}
     <ul class="hints">
       <li>Die LAN-Kabelverbindung zwischen den Containern ist optional und wird je nach Kabellänge und Baustellenlayout separat kalkuliert.</li>
       <li>Für eine LAN-Vernetzung werden zusätzliche Netzwerk-Switches benötigt. Die Anzahl richtet sich nach der Anzahl der Container und dem gewünschten Netzwerkaufbau.</li>
+      <li>Die monatlichen Starlink-Gebühren sind nicht in den oben genannten Preisen enthalten und werden separat berechnet.</li>
       <li>Alle Preise sind Richtpreise und können je nach Baustellengröße, Containeranordnung und individuellen Anforderungen abweichen.</li>
     </ul>
 
@@ -453,7 +453,7 @@ table.scope td:first-child{font-weight:500}
     <ul class="checks">
       <li>Eine Firma, ein Ansprechpartner für Internet und Netzwerk</li>
       <li>Technik-Know-how direkt aus dem Baustellenbetrieb</li>
-      <li>Persönlich erreichbar unter <a href="mailto:technik@ve-log.de">technik@ve-log.de</a></li>
+      <li>Persönlich erreichbar unter <a href="mailto:p.gunasegaram@ve-log.de">p.gunasegaram@ve-log.de</a></li>
     </ul>
   </div>
 </section>
@@ -462,8 +462,8 @@ table.scope td:first-child{font-weight:500}
   <div class="wrap">
     <h2>Ihre Baustelle braucht Internet?</h2>
     <p>Schicken Sie uns Standort, Containeranzahl, Nutzerzahl und Laufzeit. Wir melden uns mit einer Einschätzung und einem Angebot.</p>
-    <p><a class="btn" href="mailto:technik@ve-log.de?subject=Anfrage%20BAUCONNECT" data-open-form>Anfrage-Formular öffnen</a></p>
-    <p style="font-size:.95rem;color:var(--muted);margin-bottom:0">Oder direkt: <a href="mailto:technik@ve-log.de">technik@ve-log.de</a> · <a href="tel:+499131751510">+49 9131 7515-10</a> · <a href="https://www.ve-log.de" target="_blank" rel="noopener">ve-log.de</a></p>
+    <p><a class="btn" href="#anfrage" data-open-form>Anfrage-Formular öffnen</a></p>
+    <p style="font-size:.95rem;color:var(--muted);margin-bottom:0">Oder direkt: <a href="mailto:p.gunasegaram@ve-log.de">p.gunasegaram@ve-log.de</a> · <a href="tel:+499131751510">+49 9131 7515-10</a> · <a href="https://www.ve-log.de" target="_blank" rel="noopener">ve-log.de</a></p>
   </div>
 </section>
 
@@ -553,12 +553,14 @@ table.scope td:first-child{font-weight:500}
       <button class="btn" type="submit">Anfrage senden</button>
       <button class="btn ghost" type="button" id="af-cancel">Abbrechen</button>
     </div>
-    <p class="small">Beim Senden öffnet sich Ihr E-Mail-Programm mit der fertigen Anfrage an technik@ve-log.de. Sie müssen sie dort nur noch abschicken.</p>
+    <p class="small">Ihre Anfrage wird direkt übermittelt. Ihr E-Mail-Programm muss dafür nicht geöffnet werden.</p>
   </form>
 </dialog>
 
 <script>
 (function(){
+  // Nach Einrichtung des Formspree-Formulars hier die persönliche Endpoint-URL eintragen.
+  var FORMSPREE_ENDPOINT='https://formspree.io/f/mvkrzgal';
   var dlg=document.getElementById('anfrage'), f=document.getElementById('af'), msg=document.getElementById('af-msg');
   function open(e){ if(e) e.preventDefault(); if(dlg.showModal){dlg.showModal();} else {dlg.setAttribute('open','');} }
   function close(){ if(dlg.close){dlg.close();} else {dlg.removeAttribute('open');} }
@@ -590,8 +592,26 @@ table.scope td:first-child{font-weight:500}
       'HINWEISE',g('msg'),'','Datenschutzhinweis zur Kenntnis genommen: ja'
     ].join('\n');
     var subject='Anfrage BAUCONNECT – '+g('firma')+' – '+g('ort');
-    msg.textContent='Ihr E-Mail-Programm wird geöffnet …';
-    window.location.href='mailto:technik@ve-log.de?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    msg.textContent='Ihre Anfrage wird gesendet …';
+    var submitButton=f.querySelector('button[type="submit"]');
+    submitButton.disabled=true;
+    fetch(FORMSPREE_ENDPOINT, {
+      method:'POST',
+      headers:{'Accept':'application/json','Content-Type':'application/json'},
+      body:JSON.stringify({
+        email:g('email'),
+        _subject:subject,
+        message:body
+      })
+    }).then(function(response){
+      if(!response.ok) throw new Error('Übermittlung fehlgeschlagen');
+      msg.textContent='Vielen Dank! Ihre Anfrage wurde erfolgreich übermittelt.';
+      f.reset();
+    }).catch(function(){
+      msg.textContent='Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie an p.gunasegaram@ve-log.de.';
+    }).finally(function(){
+      submitButton.disabled=false;
+    });
   });
 })();
 </script>
