@@ -59,6 +59,11 @@ nav a:hover{color:var(--red)}
 .facts b{display:block;font:800 2rem/1 "Barlow Condensed",Arial,sans-serif;color:var(--navy)}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
 
+/* Hero-GIF */
+.hero-media{display:grid;gap:1.25rem}
+.hero-gif{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel);border-bottom:5px solid var(--red)}
+.hero-gif img{display:block;width:100%;height:auto}
+
 /* Topology */
 .topo{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1.5rem;color:var(--ink)}
 .topo svg{width:100%;height:auto;display:block}
@@ -182,6 +187,10 @@ table.scope td:first-child{font-weight:500}
         <div><b>bundesweit</b>im Einsatz</div>
       </div>
     </div>
+    <div class="hero-media">
+    <figure class="hero-gif">
+      <img src="baustelle-wlan.gif" width="640" height="360" alt="Bürocontainer auf der Baustelle mit Starlink-Antenne; in den Fenstern leuchten WLAN-Symbole" fetchpriority="high">
+    </figure>
     <div class="topo" role="img" aria-label="Schema: Starlink oder 5G am Router im Hauptcontainer mit Switch und LAN-Arbeitsplätzen; die weiteren Container sind per WLAN angebunden, auf Wunsch auch per LAN-Kabel">
       <svg viewBox="0 0 400 330" fill="none" stroke="#2d3644" stroke-width="2">
         <g stroke="#6e7886" stroke-width="5" stroke-linecap="round">
@@ -213,6 +222,7 @@ table.scope td:first-child{font-weight:500}
         </g>
       </svg>
       <p class="small" style="margin:.8rem 0 0">WLAN ist in allen Containern Standard. LAN-Kabel inklusive Switch zu weiteren Containern gibt es gegen Aufpreis.</p>
+    </div>
     </div>
   </div>
 </div>
