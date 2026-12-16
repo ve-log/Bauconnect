@@ -155,6 +155,11 @@ table.scope td:first-child{font-weight:500}
 .hint-h{font:700 1.3rem "Barlow Condensed",Arial,sans-serif;color:var(--navy);margin:1.8rem 0 .5rem}
 .hints{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.95rem}
 .hints li{margin-bottom:.4rem}
+
+/* Netzwerkbeispiel */
+.network-photo{margin:1.6rem 0 0;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;max-width:900px}
+.network-photo img{display:block;width:100%;height:auto;max-height:680px;object-fit:contain;background:#eef0f3}
+.network-photo figcaption{padding:1rem 1.2rem;color:var(--muted);font-size:.98rem;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -308,6 +313,21 @@ table.scope td:first-child{font-weight:500}
         <ul class="names"><li>Hubert</li><li>Wiebe</li></ul>
       </div>
     </div>
+  </div>
+</section>
+
+
+<section class="alt" id="netzwerkbeispiel">
+  <div class="wrap">
+    <h2>Netzwerk im Bürocontainer.</h2>
+    <p class="lead">Ein Beispiel für den Aufbau einer temporären Büro- und Netzwerkinfrastruktur mit Starlink, Switch und WLAN-Access-Point.</p>
+    <figure class="network-photo">
+      <img src="buero-netzwerk.gif" alt="Bürocontainer mit beschriftetem Netzwerkaufbau: Starlink-Router, Switch, TP-Link Access Point, Serverschrank und Verlängerungskabel" loading="lazy">
+      <figcaption>
+        Beispielaufbau im Bürocontainer: Der Starlink-Router stellt die Internetverbindung bereit.
+        Der Switch verbindet die kabelgebundenen Geräte; der TP-Link Access Point stellt WLAN bereit.
+      </figcaption>
+    </figure>
   </div>
 </section>
 
